@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PetsaDePeligro | Student Budget Planner</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="meal-data.js"></script>
+<script defer src="script.js"></script>
+</head>
+<body>
+<header><div class="wrap header-inner"><a class="brand" href="#top"><span class="brand-mark">₱</span><span>Petsa<span class="accent">DePeligro</span></span></a><a class="header-link" href="#math">How it works</a></div></header>
+<main id="top" class="wrap">
+  <section class="intro">
+    <p class="eyebrow">THE STUDENT BUDGET PLANNER</p>
+    <h1>Make your baon<br>go further.</h1>
+    <p>Find food and drink combinations within your daily allowance, then keep track of what you spend.</p>
+  </section>
+  <div class="workspace">
+    <aside class="sidebar">
+      <section class="panel budget-panel">
+        <h2>Your daily budget</h2>
+        <form id="budgetForm">
+          <label for="budget">Available allowance</label>
+          <div class="money-field"><span>₱</span><input id="budget" type="number" min="0" max="100000" step="0.01" value="50" required></div>
+          <button class="primary" type="submit">Find meal combos</button>
+        </form>
+        <div class="summary">
+          <div><span>Spent today</span><strong id="spent">₱0.00</strong></div>
+          <div class="remaining"><span>Remaining allowance</span><strong id="remaining">₱50.00</strong></div>
+        </div>
+      </section>
+      <section class="panel tracker">
+        <div class="section-head"><h2>Expense tracker</h2><button id="reset" class="text-btn" type="button">Clear</button></div>
+        <p id="expenseEmpty" class="muted">No purchases recorded yet.</p>
+        <ul id="expenseList"></ul>
+      </section>
+    </aside>
+    <section class="results">
+      <div class="section-head results-head"><div><h2>Meal combinations</h2><p id="resultCount" class="muted" aria-live="polite"></p></div><span class="sample">Sample menu</span></div>
+      <div class="filters">
+        <label>Extras<select id="extras"><option value="0">Meal + drink</option><option value="1">+ 1 snack</option><option value="2">+ 2 snacks</option><option value="all">All options</option></select></label>
+        <label>Sort by<select id="sort"><option value="low">Lowest cost</option><option value="high">Highest cost within budget</option></select></label>
+      </div>
+      <div id="results" class="meal-grid"></div>
+      <p id="empty" class="empty" hidden>No affordable combinations. Try a different budget or fewer extras.</p>
+      <button id="more" type="button" class="secondary" hidden>Show more combinations</button>
+    </section>
+  </div>
+  <section id="math" class="panel math">
+    <h2>Behind the algorithm</h2>
+    <div class="math-grid">
+      <article><h3>Fundamental Counting Principle</h3><p>Choose one food and one drink. Multiply their number of choices.</p><strong id="fcp"></strong></article>
+      <article><h3>Recursive combinations</h3><p>Choose 0, 1 or 2 distinct snacks without counting a different order as a new selection.</p><strong id="comb"></strong><p>C(n,r) = C(n−1,r−1) + C(n−1,r)</p></article>
+    </div>
+    <p id="totalMath" class="math-total"></p>
+    <p class="muted">Combinations are generated in Java. The browser filters them using your remaining allowance. Prices are illustrative and not live seller data.</p>
+  </section>
+  <footer>Discrete Structures 2 · PetsaDePeligro</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,20 @@
+// Run: node test.js
+const assert = require("node:assert/strict");
+global.window = {};
+require("./meal-data.js");
+const d = window.MEAL_DATA, combos = d.combinations;
+assert.equal(d.pairCount, 20);
+assert.deepEqual(d.snackOptions, [1,4,6]);
+assert.equal(combos.length, 220);
+assert.equal(new Set(combos.map(c=>[c.food,c.drink,...c.snacks].join("|"))).size,220);
+assert.equal(combos.filter(c=>c.snacks.length===0).length,20);
+assert.equal(combos.filter(c=>c.snacks.length===1).length,80);
+assert.equal(combos.filter(c=>c.snacks.length===2).length,120);
+const affordable = (budget, extras) => combos.filter(c=>c.cost<=budget && c.snacks.length===extras);
+assert.equal(affordable(0,0).length,0);
+assert.equal(affordable(34,0).length,0);
+assert.equal(affordable(35,0).length,2);
+assert.equal(affordable(50,0).length,14);
+assert.equal(affordable(1000,0).length,20);
+assert.ok(affordable(50,0).every(c=>50-c.cost>=0));
+console.log("All meal generation and budget tests passed.");
